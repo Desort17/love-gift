@@ -131,7 +131,7 @@ button:hover{
 <div class="moon"></div>
 
 <!-- MUSIC -->
-<audio id="music" loop preload="auto">
+<audio id="music" autoplay loop>
   <source src="music.mp3" type="audio/mp3">
 </audio>
 
@@ -167,14 +167,11 @@ So stop running... and just love me forever.</p>
 </div>
 
 <script>
-// MUSIC
 const music=document.getElementById("music");
 
-// Ensure music can play after first click
-function playMusicOnce(){
-  if(music.paused){
-    music.play().catch(()=>{ /* autoplay restriction handled */ });
-  }
+// Try autoplay on page load
+window.onload = function(){
+  music.play().catch(()=>console.log("Autoplay blocked, user interaction required"));
 }
 
 // TYPEWRITER MESSAGE
@@ -188,7 +185,7 @@ function typeWriter(msg, id, i=0){
 
 // YES BUTTON
 function yes(){
-  playMusicOnce();
+  music.play().catch(()=>{});
   document.getElementById("start").style.display="none";
   document.getElementById("noScene").classList.add("hidden");
   document.getElementById("boxScene").classList.remove("hidden");
@@ -206,11 +203,10 @@ function openBox(){
 
 // NO BUTTON
 function no(){
-  playMusicOnce();
+  music.play().catch(()=>{});
   document.getElementById("start").style.display="none";
   document.getElementById("noScene").classList.remove("hidden");
   flowerRain();
-  // SHOW YES button after 3s
   setTimeout(()=>{
     document.getElementById("autoYesContainer").classList.remove("hidden");
   },3000);
